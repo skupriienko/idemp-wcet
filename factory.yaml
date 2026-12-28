@@ -1,0 +1,60 @@
+apiVersion: ofs/v1
+kind: SoftwareFactory
+metadata:
+  name: idemp-wcet
+  mode: single
+  archetype: oss-rust-hybrid
+  description: >-
+    Zero-dependency Python 3.10+ and Pure Safe Rust (#![forbid(unsafe_code)])
+    verifier uniting static band-semigroup RPC/async idempotence proving with
+    Glushkov/Thompson NFA ReDoS pump-witness synthesis and deterministic
+    step-fuel WCET breaking.
+  private_quarantined: false
+  allow_public_release: true
+  andon_quarantine_on_failure: true
+  evidence_bundle_required: true
+  repos:
+    - idemp-wcet
+workers:
+  - id: builder
+    role: implementer
+    harness: codex
+    write_set:
+      - src/
+      - rust/
+      - pyproject.toml
+      - factory.yaml
+  - id: verifier
+    role: independent_verifier
+    harness: claude-code
+    write_set:
+      - tests/
+stages:
+  - id: intake
+    order: 1
+  - id: spec
+    order: 2
+  - id: qloom-wave
+    order: 3
+  - id: implement
+    order: 4
+  - id: holdout-qa
+    order: 5
+  - id: doc-publish
+    order: 6
+  - id: release
+    order: 7
+runners:
+  - id: local-sandbox
+    type: process
+    worktree_isolation: true
+    network_egress: false
+scorers:
+  - id: det-pytest
+    type: deterministic
+    command: pytest -q -W error tests
+    order: 1
+  - id: det-cargo-test
+    type: deterministic
+    command: cargo test --manifest-path rust/Cargo.toml
+    order: 2
