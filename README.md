@@ -5,6 +5,17 @@
 [![Rust: #!forbid(unsafe_code)](https://img.shields.io/badge/rust-forbid(unsafe__code)-orange.svg)](https://doc.rust-lang.org/nomicon/meet-safe-and-unsafe.html)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](pyproject.toml)
 
+## About
+
+`idemp-wcet` is a zero-dependency Python 3.10+ and Pure Safe Rust (`#![forbid(unsafe_code)]`) static and runtime verifier for retryable handler safety and linear-time regular expression execution.
+
+- **Mathematical Invariants**: Band-semigroup idempotence `f(f(s)) = f(s)` across a 4-class effect lattice (`PURE_READ`, `IDEMPOTENT_PUT`, `MONOTONIC_CAS_UPSERT`, `NON_IDEMPOTENT_DELTA`) and linear `O(m*n)` Thompson-NFA matching bounded by step-fuel ceiling `B(n) = c*n + b`.
+- **Core Modules**:
+  - `GREEN` (`idemp_check`): Static AST band-semigroup idempotence prover with volatile-key and split-commit detection.
+  - `BLUE` (`wcet_schmitt`): Thompson-NFA ReDoS analyzer (`MAX_NFA_STATES = 4096`), minimal pump-witness synthesizer, Richardson growth profiler, and step-fuel Schmitt breaker.
+  - **Shared Infrastructure**: `contracts` (`@invariant_contract`, `@rule_contract`), `pipeline`, `mcp_server` (7-tool Stdio MCP), `rust_bridge`, and `idemp-wcet-worker` (Pure Safe Rust).
+- **Topics**: `deterministic`, `formal-verification`, `static-analysis`, `idempotence`, `redos`, `wcet`, `thompson-nfa`, `python`, `rust`, `zero-dependency`, `mcp`, `model-context-protocol`.
+
 `idemp-wcet` is a zero-dependency Python and Pure Safe Rust static analyzer and runtime guard for two coupled backend failure modes: **non-idempotent retry handlers** (checked via band-semigroup AST effect lattices, `f(f(s)) = f(s)`) and **catastrophic regex backtracking / ReDoS** (checked via Thompson-NFA ambiguity analysis, minimal pump-witness synthesis, Richardson growth profiling, and a step-fuel Schmitt breaker `B(n) = c*n + b`).
 
 ## The Problem
