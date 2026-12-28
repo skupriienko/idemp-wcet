@@ -9,6 +9,19 @@ metadata:
     verifier uniting static band-semigroup RPC/async idempotence proving with
     Glushkov/Thompson NFA ReDoS pump-witness synthesis and deterministic
     step-fuel WCET breaking.
+  tags:
+    - deterministic
+    - formal-verification
+    - static-analysis
+    - idempotence
+    - redos
+    - wcet
+    - thompson-nfa
+    - python
+    - rust
+    - zero-dependency
+    - mcp
+    - model-context-protocol
   private_quarantined: false
   allow_public_release: true
   andon_quarantine_on_failure: true

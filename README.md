@@ -2,6 +2,17 @@
 
 **Algebraic Retry Idempotence Prover & Linear-Time ReDoS/WCET Schmitt Breaker**
 
+## About
+
+`idemp-wcet` is a zero-dependency Python 3.10+ and Pure Safe Rust (`#![forbid(unsafe_code)]`) static and runtime verifier for retryable handler safety and linear-time regular expression execution.
+
+- **Mathematical Invariants**: Band-semigroup idempotence `f(f(s)) = f(s)` across a 4-class effect lattice (`PURE_READ`, `IDEMPOTENT_PUT`, `MONOTONIC_CAS_UPSERT`, `NON_IDEMPOTENT_DELTA`) and linear `O(m*n)` Thompson-NFA matching bounded by step-fuel ceiling `B(n) = c*n + b`.
+- **Core Modules**:
+  - `GREEN` (`idemp_check`): Static AST band-semigroup idempotence prover with volatile-key and split-commit detection.
+  - `BLUE` (`wcet_schmitt`): Thompson-NFA ReDoS analyzer (`MAX_NFA_STATES = 4096`), minimal pump-witness synthesizer, Richardson growth profiler, and step-fuel Schmitt breaker.
+  - **Shared Infrastructure**: `contracts` (`@invariant_contract`, `@rule_contract`), `pipeline`, `mcp_server` (7-tool Stdio MCP), `rust_bridge`, and `idemp-wcet-worker` (Pure Safe Rust).
+- **Topics**: `deterministic`, `formal-verification`, `static-analysis`, `idempotence`, `redos`, `wcet`, `thompson-nfa`, `python`, `rust`, `zero-dependency`, `mcp`, `model-context-protocol`.
+
 `idemp-wcet` is a zero-dependency Python 3.10+ and Pure Safe Rust (`#![forbid(unsafe_code)]`) static and runtime verifier that unites:
 
 1. **Static Band-Semigroup Idempotence Proving (`f(f(s)) = f(s)`)**: Extracts side-effect monoids from Python AST retry scopes (both explicit `@retry` decorators and implicit `while`/`try` retry loops), classifies operations across a 4-class effect lattice (`PURE_READ`, `IDEMPOTENT_PUT`, `MONOTONIC_CAS_UPSERT`, `NON_IDEMPOTENT_DELTA`), rejects volatile keys (`uuid4()` inside retry bodies) and split-commits, and emits deterministic duplicate-delivery witnesses with CAS/Outbox lift suggestions.

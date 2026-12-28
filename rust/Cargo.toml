@@ -4,6 +4,8 @@ version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
 description = "Pure Safe Rust NFA/ReDoS/WCET and band-semigroup idempotence worker for idemp-wcet."
+keywords = ["idempotence", "redos", "wcet", "thompson-nfa", "static-analysis"]
+categories = ["development-tools", "parsing"]
 
 [[bin]]
 name = "idemp-wcet-worker"

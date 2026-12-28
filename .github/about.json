@@ -1,0 +1,20 @@
+{
+  "name": "idemp-wcet",
+  "description": "Algebraic retry idempotence prover (f(f(s)) = f(s)) and linear-time Thompson-NFA ReDoS/WCET Schmitt breaker.",
+  "topics": [
+    "deterministic",
+    "formal-verification",
+    "static-analysis",
+    "idempotence",
+    "redos",
+    "wcet",
+    "thompson-nfa",
+    "python",
+    "rust",
+    "zero-dependency",
+    "mcp",
+    "model-context-protocol"
+  ],
+  "license": "Apache-2.0",
+  "version": "0.1.0"
+}
